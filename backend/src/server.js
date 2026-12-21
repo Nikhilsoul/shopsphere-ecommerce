@@ -2,8 +2,10 @@ const express = require("express");
 const cors = require("cors");
 require("dotenv").config();
 
+
 const connectDB = require("./config/database");
 const productRoutes = require("./routes/product.routes");
+const authRoutes = require("./routes/auth.routes");
 
 const app = express();
 
@@ -27,6 +29,9 @@ app.get("/api/health", (req, res) => {
         message: "ShopSphere API is healthy"
     });
 });
+
+//Auth Routes
+app.use("/api/auth", authRoutes);
 
 // Product routes
 app.use("/api/products", productRoutes);
