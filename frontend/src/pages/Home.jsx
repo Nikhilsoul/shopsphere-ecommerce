@@ -23,7 +23,7 @@ function Home() {
 
                 const response = await getProducts();
 
-                setProducts(response.data);
+                setProducts(response.products || []);
 
             } catch (error) {
 

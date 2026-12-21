@@ -1,28 +1,88 @@
 const Product = require("../models/product.model");
 
-// Get all products
-const getAllProducts = async (filters = {}) => {
+// Get products with search, filter, sort and pagination
+const getAllProducts = async ({
+    page = 1,
+    limit = 8,
+    category,
+    search,
+    minPrice,
+    maxPrice,
+    sort = "newest"
+}) => {
 
     const query = {
         isActive: true
     };
 
-    if (filters.category) {
-        query.category = filters.category;
+    // Category filter
+    if (category) {
+        query.category = category;
     }
 
-    if (filters.search) {
+    // Search filter
+    if (search) {
         query.$text = {
-            $search: filters.search
+            $search: search
         };
     }
 
-    return await Product.find(query).sort({
-        createdAt: -1
+    // Price filter
+    if (minPrice !== undefined || maxPrice !== undefined) {
+
+        query.price = {};
+
+        if (minPrice !== undefined) {
+            query.price.$gte = minPrice;
+        }
+
+        if (maxPrice !== undefined) {
+            query.price.$lte = maxPrice;
+        }
+    }
+
+    // Allowed sorting options
+    const sortOptions = {
+        newest: { createdAt: -1 },
+        price_asc: { price: 1 },
+        price_desc: { price: -1 },
+        rating_desc: { rating: -1 }
+    };
+
+    const sortBy = sortOptions[sort] || sortOptions.newest;
+
+    // Pagination
+    const skip = (page - 1) * limit;
+
+    const [products, totalProducts] = await Promise.all([
+        Product.find(query)
+            .sort(sortBy)
+            .skip(skip)
+            .limit(limit),
+
+        Product.countDocuments(query)
+    ]);
+
+    return {
+        products,
+        totalProducts,
+        currentPage: page,
+        totalPages: Math.ceil(totalProducts / limit),
+        limit
+    };
+};
+
+
+// Get categories
+const getCategories = async () => {
+
+    return await Product.distinct("category", {
+        isActive: true
     });
 };
 
-// Get product by ID
+
+// Get single product
 const getProductById = async (productId) => {
 
     return await Product.findOne({
@@ -31,11 +91,13 @@ const getProductById = async (productId) => {
     });
 };
 
+
 // Create product
 const createProduct = async (productData) => {
 
     return await Product.create(productData);
 };
+
 
 // Update product
 const updateProduct = async (productId, updateData) => {
@@ -53,11 +115,15 @@ const updateProduct = async (productId, updateData) => {
     );
 };
 
+
 // Delete product
 const deleteProduct = async (productId) => {
 
-    return await Product.findByIdAndUpdate(
-        productId,
+    return await Product.findOneAndUpdate(
+        {
+            _id: productId,
+            isActive: true
+        },
         {
             isActive: false
         },
@@ -67,8 +133,10 @@ const deleteProduct = async (productId) => {
     );
 };
 
+
 module.exports = {
     getAllProducts,
+    getCategories,
     getProductById,
     createProduct,
     updateProduct,

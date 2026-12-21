@@ -2,6 +2,7 @@ const express = require("express");
 
 const {
     getProducts,
+    getCategories,
     getProductById,
     createProduct,
     updateProduct,
@@ -10,19 +11,22 @@ const {
 
 const router = express.Router();
 
-// GET all products
+// Get products
 router.get("/", getProducts);
 
-// GET single product
+// Get all categories
+router.get("/categories", getCategories);
+
+// Get individual product
 router.get("/:id", getProductById);
 
-// CREATE product
+// Create product
 router.post("/", createProduct);
 
-// UPDATE product
+// Update product
 router.put("/:id", updateProduct);
 
-// DELETE product
+// Delete product
 router.delete("/:id", deleteProduct);
 
 module.exports = router;

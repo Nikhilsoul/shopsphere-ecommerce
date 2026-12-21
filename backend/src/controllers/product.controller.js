@@ -1,19 +1,68 @@
 const productService = require("../services/product.service");
 
 const getProducts = async (req, res, next) => {
+
     try {
 
+        const page = Math.max(1, parseInt(req.query.page, 10) || 1);
+
+        const limit = Math.min(
+            50,
+            Math.max(1, parseInt(req.query.limit, 10) || 8)
+        );
+
+        const minPrice = req.query.minPrice !== undefined
+            ? Number(req.query.minPrice)
+            : undefined;
+
+        const maxPrice = req.query.maxPrice !== undefined
+            ? Number(req.query.maxPrice)
+            : undefined;
+
+        if (
+            (minPrice !== undefined && (!Number.isFinite(minPrice) || minPrice < 0)) ||
+            (maxPrice !== undefined && (!Number.isFinite(maxPrice) || maxPrice < 0)) ||
+            (minPrice !== undefined && maxPrice !== undefined && minPrice > maxPrice)
+        ) {
+            return res.status(400).json({
+                success: false,
+                message: "Invalid price range"
+            });
+        }
+
         const filters = {
+            page,
+            limit,
             category: req.query.category,
-            search: req.query.search
+            search: req.query.search?.trim(),
+            minPrice,
+            maxPrice,
+            sort: req.query.sort
         };
 
-        const products = await productService.getAllProducts(filters);
+        const result = await productService.getAllProducts(filters);
 
         res.status(200).json({
             success: true,
-            count: products.length,
-            data: products
+            ...result
+        });
+
+    } catch (error) {
+        next(error);
+    }
+};
+
+
+// Get categories
+const getCategories = async (req, res, next) => {
+
+    try {
+
+        const categories = await productService.getCategories();
+
+        res.status(200).json({
+            success: true,
+            data: categories
         });
 
     } catch (error) {
@@ -113,6 +162,7 @@ const deleteProduct = async (req, res, next) => {
 
 module.exports = {
     getProducts,
+    getCategories,
     getProductById,
     createProduct,
     updateProduct,
