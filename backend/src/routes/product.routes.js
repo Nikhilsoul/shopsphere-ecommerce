@@ -1,3 +1,4 @@
+
 const express = require("express");
 
 const {
@@ -9,24 +10,38 @@ const {
     deleteProduct
 } = require("../controllers/product.controller");
 
+const {
+    protect,
+    authorizeRoles
+} = require("../middleware/auth.middleware");
+
 const router = express.Router();
 
-// Get products
+// Public routes - Customers and Admins
 router.get("/", getProducts);
-
-// Get all categories
 router.get("/categories", getCategories);
-
-// Get individual product
 router.get("/:id", getProductById);
 
-// Create product
-router.post("/", createProduct);
+// Protected routes - Admin only
+router.post(
+    "/",
+    protect,
+    authorizeRoles("admin"),
+    createProduct
+);
 
-// Update product
-router.put("/:id", updateProduct);
+router.put(
+    "/:id",
+    protect,
+    authorizeRoles("admin"),
+    updateProduct
+);
 
-// Delete product
-router.delete("/:id", deleteProduct);
+router.delete(
+    "/:id",
+    protect,
+    authorizeRoles("admin"),
+    deleteProduct
+);
 
 module.exports = router;

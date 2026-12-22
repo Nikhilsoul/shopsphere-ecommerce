@@ -7,11 +7,14 @@ const connectDB = require("./config/database");
 const productRoutes = require("./routes/product.routes");
 const authRoutes = require("./routes/auth.routes");
 
+const cartRoutes = require("./routes/cart.routes");
+
 const app = express();
 
 // Global middleware
 app.use(cors());
 app.use(express.json());
+
 
 // Root route
 app.get("/", (req, res) => {
@@ -35,6 +38,8 @@ app.use("/api/auth", authRoutes);
 
 // Product routes
 app.use("/api/products", productRoutes);
+
+app.use("/api/cart", cartRoutes);
 
 // Global error handler
 app.use((err, req, res, next) => {

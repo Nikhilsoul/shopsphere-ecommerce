@@ -1,7 +1,43 @@
+
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { ShoppingBag, Star } from "lucide-react";
 
+import { useCart } from "../context/CartContext";
+import { useAuth } from "../context/AuthContext";
+
 function ProductCard({ product }) {
+    const { addItem } = useCart();
+    const { user } = useAuth();
+
+    const [adding, setAdding] = useState(false);
+    const [message, setMessage] = useState("");
+    const [error, setError] = useState("");
+
+    const handleAddToCart = async () => {
+        if (!user) {
+            setError("Please login to add products to cart.");
+            return;
+        }
+
+        try {
+            setAdding(true);
+            setMessage("");
+            setError("");
+
+            await addItem(product._id, 1);
+
+            setMessage("Added to cart!");
+        } catch (err) {
+            setError(
+                err.response?.data?.message ||
+                "Unable to add product to cart."
+            );
+        } finally {
+            setAdding(false);
+        }
+    };
+
     return (
         <div className="product-card">
 
@@ -38,10 +74,25 @@ function ProductCard({ product }) {
                     <button
                         className="add-cart-btn"
                         aria-label="Add to cart"
+                        onClick={handleAddToCart}
+                        disabled={adding || product.stock < 1 || !product.isActive}
                     >
                         <ShoppingBag size={18} />
+                        {adding ? "Adding..." : ""}
                     </button>
                 </div>
+
+                {message && (
+                    <p className="cart-success">{message}</p>
+                )}
+
+                {error && (
+                    <p className="cart-error">{error}</p>
+                )}
+
+                {product.stock < 1 && (
+                    <p className="cart-error">Out of stock</p>
+                )}
 
             </div>
         </div>
