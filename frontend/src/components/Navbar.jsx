@@ -9,9 +9,12 @@ import {
 } from "lucide-react";
 
 import { useAuth } from "../context/AuthContext";
+import { useCart } from "../context/CartContext";
 
 function Navbar() {
     const { user, logout } = useAuth();
+    const { cartCount } = useCart();
+
     const navigate = useNavigate();
 
     const handleLogout = () => {
@@ -79,7 +82,10 @@ function Navbar() {
                     <Link to="/cart" className="cart-btn">
                         <ShoppingCart size={20} />
                         <span>Cart</span>
-                        <span className="cart-count">0</span>
+
+                        <span className="cart-count">
+                            {cartCount}
+                        </span>
                     </Link>
 
                     <button

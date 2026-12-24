@@ -17,6 +17,7 @@ import AddProduct from "./pages/admin/AddProduct";
 import EditProduct from "./pages/admin/EditProduct";
 
 import ProtectedRoute from "./components/ProtectedRoute";
+import Cart from "./pages/Cart";
 
 function Placeholder({ title }) {
     return (
@@ -41,14 +42,16 @@ function App() {
     return (
         <Routes>
             {/* Public customer routes */}
+           
             <Route element={<MainLayout />}>
                 <Route path="/" element={<Home />} />
                 <Route path="/products" element={<Products />} />
                 <Route path="/products/:id" element={<ProductDetails />} />
-                <Route path="/cart" element={<Placeholder title="Shopping Cart" />} />
+                <Route path="/cart" element={<Cart />} />
                 <Route path="/login" element={<Login />} />
                 <Route path="/register" element={<Register />} />
             </Route>
+
 
             {/* Admin-only routes */}
             <Route element={<ProtectedRoute allowedRoles={["admin"]} />}>
