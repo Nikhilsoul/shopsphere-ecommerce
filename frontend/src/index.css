@@ -2283,3 +2283,248 @@ button {
         flex-direction: column;
     }
 }
+
+/* Admin Orders Page */
+
+.admin-orders-page {
+    width: 100%;
+}
+
+.admin-orders-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.admin-orders-header h1 {
+    font-size: 27px;
+    margin-bottom: 6px;
+}
+
+.admin-orders-header p {
+    color: #6b7280;
+}
+
+.refresh-orders-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border: 1px solid #d1d5db;
+    border-radius: 7px;
+    background: white;
+    cursor: pointer;
+}
+
+.orders-stats {
+    margin-bottom: 22px;
+}
+
+.orders-stat-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    width: fit-content;
+    min-width: 190px;
+    padding: 18px;
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+}
+
+.orders-stat-card span,
+.admin-order-label {
+    display: block;
+    color: #6b7280;
+    font-size: 13px;
+    margin-bottom: 6px;
+}
+
+.orders-stat-card h2 {
+    margin: 0;
+}
+
+.admin-orders-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.admin-order-card {
+    padding: 20px;
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 11px;
+}
+
+.admin-order-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1.5fr 1fr;
+    gap: 15px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.admin-order-top strong {
+    display: block;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.admin-order-top small {
+    display: block;
+    color: #6b7280;
+    margin-top: 5px;
+    overflow-wrap: anywhere;
+}
+
+.admin-order-products {
+    padding: 15px 0;
+}
+
+.admin-order-product {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 8px 0;
+}
+
+.admin-order-product img {
+    width: 65px;
+    height: 65px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.admin-order-product div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.admin-order-product span {
+    color: #6b7280;
+    font-size: 13px;
+}
+
+.admin-order-details {
+    padding: 13px 0;
+    border-top: 1px solid #e5e7eb;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.admin-order-details summary {
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.admin-shipping-info {
+    padding-top: 12px;
+    color: #4b5563;
+    font-size: 14px;
+}
+
+.admin-shipping-info p {
+    margin: 7px 0;
+}
+
+.admin-order-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding-top: 18px;
+}
+
+.admin-payment-info {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    color: #4b5563;
+    font-size: 13px;
+}
+
+.admin-status-control {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.admin-status-control select {
+    padding: 10px;
+    border: 1px solid #d1d5db;
+    border-radius: 7px;
+    background: white;
+}
+
+.admin-status-control button {
+    padding: 11px 15px;
+    border: none;
+    border-radius: 7px;
+    background: #111827;
+    color: white;
+    cursor: pointer;
+}
+
+.admin-status-control button:disabled,
+.refresh-orders-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.admin-orders-error {
+    color: #dc2626;
+    margin-bottom: 15px;
+}
+
+.admin-orders-success {
+    color: #15803d;
+    margin-bottom: 15px;
+}
+
+.admin-orders-loading,
+.admin-orders-empty {
+    text-align: center;
+    padding: 55px 20px;
+    color: #6b7280;
+}
+
+.admin-orders-empty h3 {
+    color: #111827;
+    margin: 12px 0 6px;
+}
+
+@media (max-width: 850px) {
+    .admin-order-top {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .admin-order-bottom {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 550px) {
+    .admin-orders-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .admin-order-top {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-status-control {
+        width: 100%;
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .admin-status-control select,
+    .admin-status-control button {
+        width: 100%;
+    }
+}

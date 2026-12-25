@@ -15,6 +15,7 @@ import AdminProducts from "./pages/admin/AdminProducts";
 import AdminLayout from "./components/admin/AdminLayout";
 import AddProduct from "./pages/admin/AddProduct";
 import EditProduct from "./pages/admin/EditProduct";
+import AdminOrders from "./pages/admin/AdminOrders";
 
 import ProtectedRoute from "./components/ProtectedRoute";
 import Cart from "./pages/Cart";
@@ -66,6 +67,7 @@ function App() {
                     <Route path="products" element={<AdminProducts />} />
                     <Route path="products/add" element={<AddProduct />} />
                     <Route path="products/edit/:id" element={<EditProduct />} />
+                    <Route path="orders" element={<AdminOrders />} />
                 </Route>
             </Route>
         </Routes>
