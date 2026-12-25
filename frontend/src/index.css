@@ -2014,3 +2014,272 @@ button {
         grid-column: auto;
     }
 }
+
+
+.confirmation-page {
+    max-width: 850px;
+    margin: 45px auto;
+    padding: 20px;
+}
+
+.confirmation-card {
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 35px;
+    text-align: center;
+}
+
+.confirmation-card > h1 {
+    margin: 15px 0 10px;
+}
+
+.confirmation-card > p {
+    color: #6b7280;
+}
+
+.confirmation-order-id {
+    background: #f9fafb;
+    padding: 15px;
+    margin: 25px 0;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    overflow-wrap: anywhere;
+}
+
+.confirmation-details {
+    text-align: left;
+    margin-top: 25px;
+}
+
+.confirmation-details h2 {
+    margin-bottom: 15px;
+}
+
+.confirmation-product {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.confirmation-product img {
+    width: 75px;
+    height: 75px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.confirmation-product p {
+    margin: 5px 0;
+    color: #6b7280;
+}
+
+.confirmation-total {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px 0;
+    border-bottom: 1px solid #e5e7eb;
+    font-size: 18px;
+}
+
+.confirmation-payment,
+.confirmation-address {
+    background: #f9fafb;
+    padding: 18px;
+    margin-top: 18px;
+    border-radius: 8px;
+}
+
+.confirmation-payment p,
+.confirmation-address p {
+    margin-top: 8px;
+    color: #4b5563;
+}
+
+.confirmation-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.view-orders-btn {
+    padding: 12px 18px;
+    background: #111827;
+    color: white;
+    text-decoration: none;
+    border-radius: 7px;
+}
+
+.confirmation-loading,
+.confirmation-error {
+    text-align: center;
+    padding: 70px 20px;
+}
+
+@media (max-width: 600px) {
+    .confirmation-card {
+        padding: 20px;
+    }
+
+    .confirmation-actions {
+        flex-direction: column;
+    }
+
+    .confirmation-actions a {
+        text-align: center;
+    }
+}
+
+
+.my-orders-page {
+    max-width: 1100px;
+    margin: 45px auto;
+    padding: 20px;
+}
+
+.my-orders-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.my-orders-header h1 {
+    margin-bottom: 5px;
+}
+
+.my-orders-header p {
+    color: #6b7280;
+}
+
+.orders-list {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.order-card {
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 22px;
+}
+
+.order-card-header {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 15px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.order-card-header div,
+.order-card-footer > div {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.order-card-header span,
+.order-card-footer span {
+    color: #6b7280;
+    font-size: 13px;
+}
+
+.order-card-header strong {
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.order-status {
+    color: #2563eb;
+}
+
+.order-status.delivered {
+    color: #16a34a;
+}
+
+.order-status.cancelled {
+    color: #dc2626;
+}
+
+.order-card-products {
+    padding: 15px 0;
+}
+
+.order-list-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 10px 0;
+}
+
+.order-list-item img {
+    width: 75px;
+    height: 75px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.order-list-item h4 {
+    margin-bottom: 5px;
+}
+
+.order-list-item p {
+    color: #6b7280;
+    margin-bottom: 5px;
+}
+
+.order-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding-top: 18px;
+    border-top: 1px solid #e5e7eb;
+}
+
+.order-card-footer > div {
+    gap: 5px;
+}
+
+.order-card-footer small {
+    color: #6b7280;
+}
+
+.view-order-btn {
+    padding: 11px 18px;
+    background: #111827;
+    color: white;
+    text-decoration: none;
+    border-radius: 7px;
+}
+
+.my-orders-loading,
+.my-orders-error,
+.my-orders-empty {
+    text-align: center;
+    padding: 70px 20px;
+}
+
+.my-orders-empty a {
+    display: inline-block;
+    margin-top: 15px;
+}
+
+@media (max-width: 650px) {
+    .order-card-header {
+        grid-template-columns: 1fr;
+    }
+
+    .order-card-footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}

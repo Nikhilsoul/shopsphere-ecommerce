@@ -39,7 +39,7 @@ function Checkout() {
             setPlacingOrder(true);
             setError("");
 
-            const response = await api.post("/api/orders", {
+            const response = await api.post("/orders", {
                 shippingAddress,
             });
 

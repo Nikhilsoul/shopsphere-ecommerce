@@ -19,6 +19,8 @@ import EditProduct from "./pages/admin/EditProduct";
 import ProtectedRoute from "./components/ProtectedRoute";
 import Cart from "./pages/Cart";
 import Checkout from "./pages/Checkout";
+import OrderConfirmation from "./pages/OrderConfirmation";
+import MyOrders from "./pages/MyOrders";
 
 function Placeholder({ title }) {
     return (
@@ -52,6 +54,8 @@ function App() {
                 <Route path="/login" element={<Login />} />
                 <Route path="/register" element={<Register />} />
                 <Route path="/checkout" element={<Checkout />} />
+                <Route path="/order-confirmation/:id" element={<OrderConfirmation />}/>
+                <Route path="/my-orders" element={<MyOrders />} />
             </Route>
 
 
