@@ -18,6 +18,7 @@ import EditProduct from "./pages/admin/EditProduct";
 
 import ProtectedRoute from "./components/ProtectedRoute";
 import Cart from "./pages/Cart";
+import Checkout from "./pages/Checkout";
 
 function Placeholder({ title }) {
     return (
@@ -50,6 +51,7 @@ function App() {
                 <Route path="/cart" element={<Cart />} />
                 <Route path="/login" element={<Login />} />
                 <Route path="/register" element={<Register />} />
+                <Route path="/checkout" element={<Checkout />} />
             </Route>
 
 

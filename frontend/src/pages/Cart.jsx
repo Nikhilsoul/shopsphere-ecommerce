@@ -1,6 +1,11 @@
 
 import { Link } from "react-router-dom";
-import { Trash2, Minus, Plus, ShoppingBag } from "lucide-react";
+import {
+    Trash2,
+    Minus,
+    Plus,
+    ShoppingBag,
+} from "lucide-react";
 import { useState } from "react";
 
 import { useCart } from "../context/CartContext";
@@ -13,11 +18,32 @@ function Cart() {
         subtotal,
         updateItem,
         removeItem,
+        clearCart,
     } = useCart();
 
+    // States
+    const [clearing, setClearing] = useState(false);
     const [updatingId, setUpdatingId] = useState(null);
     const [error, setError] = useState("");
 
+    // Clear entire cart
+    const handleClearCart = async () => {
+        try {
+            setClearing(true);
+            setError("");
+
+            await clearCart();
+        } catch (err) {
+            setError(
+                err.response?.data?.message ||
+                "Unable to clear cart."
+            );
+        } finally {
+            setClearing(false);
+        }
+    };
+
+    // Update product quantity
     const handleQuantityChange = async (productId, quantity) => {
         try {
             setUpdatingId(productId);
@@ -34,6 +60,7 @@ function Cart() {
         }
     };
 
+    // Remove product
     const handleRemove = async (productId) => {
         try {
             setUpdatingId(productId);
@@ -50,10 +77,16 @@ function Cart() {
         }
     };
 
+    // Loading state
     if (loading) {
-        return <div className="cart-loading">Loading your cart...</div>;
+        return (
+            <div className="cart-loading">
+                Loading your cart...
+            </div>
+        );
     }
 
+    // Empty cart
     if (!cart || cart.items.length === 0) {
         return (
             <div className="empty-cart">
@@ -62,10 +95,14 @@ function Cart() {
                 <h2>Your Cart is Empty</h2>
 
                 <p>
-                    Looks like you haven't added anything to your cart yet.
+                    Looks like you haven't added anything
+                    to your cart yet.
                 </p>
 
-                <Link to="/products" className="continue-shopping-btn">
+                <Link
+                    to="/products"
+                    className="continue-shopping-btn"
+                >
                     Continue Shopping
                 </Link>
             </div>
@@ -75,13 +112,28 @@ function Cart() {
     return (
         <section className="cart-page">
 
+            {/* Cart Header */}
             <div className="cart-header">
                 <h1>Shopping Cart</h1>
-                <p>{cartCount} items in your cart</p>
+
+                <p>
+                    {cartCount} items in your cart
+                </p>
+
+                <button
+                    className="clear-cart-btn"
+                    onClick={handleClearCart}
+                    disabled={clearing}
+                >
+                    {clearing ? "Clearing..." : "Clear Cart"}
+                </button>
             </div>
 
+            {/* Error Message */}
             {error && (
-                <p className="cart-error">{error}</p>
+                <p className="cart-error">
+                    {error}
+                </p>
             )}
 
             <div className="cart-layout">
@@ -99,6 +151,7 @@ function Cart() {
                                 className="cart-item"
                                 key={product._id}
                             >
+
                                 <img
                                     src={product.image}
                                     alt={product.name}
@@ -117,6 +170,7 @@ function Cart() {
                                         ₹{product.price.toLocaleString("en-IN")}
                                     </strong>
 
+                                    {/* Quantity and Remove */}
                                     <div className="cart-item-actions">
 
                                         <div className="quantity-control">
@@ -137,7 +191,9 @@ function Cart() {
                                                 <Minus size={15} />
                                             </button>
 
-                                            <span>{item.quantity}</span>
+                                            <span>
+                                                {item.quantity}
+                                            </span>
 
                                             <button
                                                 onClick={() =>
@@ -162,16 +218,18 @@ function Cart() {
                                             onClick={() =>
                                                 handleRemove(product._id)
                                             }
-                                            disabled={updatingId === product._id}
+                                            disabled={
+                                                updatingId === product._id
+                                            }
                                         >
                                             <Trash2 size={16} />
                                             Remove
                                         </button>
 
                                     </div>
-
                                 </div>
 
+                                {/* Item Total */}
                                 <div className="cart-item-total">
                                     ₹{(
                                         product.price * item.quantity
@@ -198,6 +256,7 @@ function Cart() {
 
                     <div className="summary-row">
                         <span>Items ({cartCount})</span>
+
                         <span>
                             ₹{subtotal.toLocaleString("en-IN")}
                         </span>
@@ -212,17 +271,15 @@ function Cart() {
 
                     <div className="summary-total">
                         <span>Total</span>
+
                         <strong>
                             ₹{subtotal.toLocaleString("en-IN")}
                         </strong>
                     </div>
 
-                    <button
-                        className="checkout-btn"
-                        onClick={() => alert("Checkout will be implemented in Phase 5!")}
-                    >
+                    <Link to="/checkout" className="checkout-btn">
                         Proceed to Checkout
-                    </button>
+                    </Link>                                
 
                 </div>
 

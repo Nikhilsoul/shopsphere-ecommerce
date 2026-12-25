@@ -8,6 +8,7 @@ const productRoutes = require("./routes/product.routes");
 const authRoutes = require("./routes/auth.routes");
 
 const cartRoutes = require("./routes/cart.routes");
+const orderRoutes = require("./routes/order.routes");
 
 const app = express();
 
@@ -15,6 +16,8 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
+// Order routes
+app.use("/api/orders", orderRoutes);
 
 // Root route
 app.get("/", (req, res) => {
